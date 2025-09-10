@@ -1,31 +1,85 @@
-# 知识打工平台 (Knowledge Work Platform)
+# 知识打工平台
 
-这是一个将学习过程游戏化的教育平台，通过"打工赚钱"的激励机制，让用户在完成任务的过程中主动学习，实现"玩着学"到"挣着学"的转变。
+一个基于UniApp、Vue和Spring Boot的知识学习平台，用户可以通过完成学习任务获得实际收益。
 
 ## 项目结构
 
 ```
 knowledge-work-platform/
-├── frontend-uniapp/     # UniApp前端用户端 (Vue3)
-├── admin-vue/           # Vue管理后台
-├── backend-springboot/  # Spring Boot后端服务
-└── README.md           # 项目说明文件
+├── frontend-uniapp/          # UniApp前端用户端
+│   └── knowledge-work-uniapp/
+├── admin-vue/                # Vue管理后台
+│   └── knowledge-admin/
+├── backend-springboot/       # Spring Boot后端服务
+│   └── knowledge-work-backend/
+├── database/                 # 数据库初始化脚本
+└── .github/workflows/        # CI/CD配置
 ```
 
 ## 技术栈
 
-- **前端用户端**: UniApp + Vue3 (支持App和小程序)
-- **管理后台**: Vue.js
-- **后端服务**: Spring Boot (Java)
-- **数据库**: MySQL
+- 前端用户端: UniApp (Vue 3 + TypeScript)
+- 管理后台: React + Vite
+- 后端服务: Spring Boot + MySQL
+- 安全认证: JWT
+- 构建工具: Maven, npm
 
-## 核心功能
+## 功能特性
 
-1. **任务大厅系统**: 海量学习任务库，涵盖各学科知识点
-2. **学习验证系统**: AI验证机制，确保学习质量，防止作弊
-3. **薪酬激励体系**: 多元化收益模式，完成学习任务获得真实收益
-4. **社交学习网络**: 学习社交化，让学习不再孤单
+- 知识分类与匹配
+- 学习任务系统
+- 游戏化元素（成就、进度）
+- 收益奖励机制
+- 用户钱包系统
+- 管理后台（仪表板、内容管理、用户管理、数据分析等）
 
-## 开发指南
+## 快速开始
 
-请参考各子目录中的README文件获取详细的开发指南和部署说明。
+### 后端服务
+
+1. 确保已安装Java 11+和Maven
+2. 创建MySQL数据库并执行`database/init.sql`脚本
+3. 修改`backend-springboot/knowledge-work-backend/src/main/resources/application.yml`中的数据库配置
+4. 运行后端服务:
+   ```bash
+   cd backend-springboot/knowledge-work-backend
+   mvn spring-boot:run
+   ```
+
+### 前端用户端
+
+1. 确保已安装Node.js 16+
+2. 安装依赖:
+   ```bash
+   cd frontend-uniapp/knowledge-work-uniapp
+   npm install
+   ```
+3. 启动开发服务器:
+   ```bash
+   npm run dev
+   ```
+
+### 管理后台
+
+1. 确保已安装Node.js 16+
+2. 安装依赖:
+   ```bash
+   cd admin-vue/knowledge-admin
+   npm install
+   ```
+3. 启动开发服务器:
+   ```bash
+   npm run dev
+   ```
+
+## 部署
+
+本项目使用GitHub Actions进行CI/CD。推送代码到main分支将自动触发构建和部署流程。
+
+## 数据库初始化
+
+执行`database/init.sql`脚本以创建数据库表结构和示例数据。
+
+## 许可证
+
+[MIT License](LICENSE)
